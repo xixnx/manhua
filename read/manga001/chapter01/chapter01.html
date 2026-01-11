@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chapter 01 | Adult Manga</title>
+<link rel="stylesheet" href="../../../../css/style.css">
+<!-- 新增样式：控制图片排列和居中 -->
+<style>
+  /* 漫画阅读器容器样式 */
+  #reader {
+    text-align: center; /* 让图片水平居中 */
+    padding: 20px 0;    /* 上下留白，提升观感 */
+  }
+  /* 漫画图片样式 */
+  #reader img {
+    display: block;     /* 块级显示，每张图片独占一行（垂直向下排列） */
+    margin: 0 auto 20px;/* 水平居中 + 图片之间添加20px间距 */
+    max-width: 100%;    /* 图片宽度不超过容器，适配不同屏幕 */
+    height: auto;       /* 保持图片宽高比，避免变形 */
+  }
+  /* 导航链接样式优化（可选） */
+  .container:not(#reader) {
+    text-align: center; /* 让导航链接也居中，整体更协调 */
+    margin: 20px 0;
+  }
+</style>
+</head>
+<body>
+<header>Chapter 01</header>
+<div class="container reader" id="reader"></div>
+<div class="container">
+<a href="../chapter02/chapter02.html">Next Chapter →</a> | <a href="../index.html">Back to Manga</a>
+</div>
+<footer>Scroll to read · Illustrated content</footer>
+
+<script>
+var imgCount=3; // 本章图片数量
+var container=document.getElementById("reader");
+for(var i=1;i<=imgCount;i++){
+  var img=document.createElement("img");
+  img.src="page"+("00"+i).slice(-3)+".jpg"; // 生成page001.jpg、page002.jpg、page003.jpg
+  img.alt="Page "+i;
+  container.appendChild(img);
+}
+</script>
+</body>
+</html>

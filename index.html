@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>里番禁漫</title> //网页标题
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>动漫里番精选</header>
+<div class="container">
+<h2>分类</h2>
+<ul>
+<li><a href="list/fantasy.html">韩漫</a></li>
+</ul>
+
+<h2>最新动态</h2>
+<div class="grid" id="latest"></div>
+</div>
+<footer>All content is categorized as animation / illustrated works.</footer>
+
+<script>
+var latestUpdates = [
+  {title:"猎艳管理员", cover:"images/covers/manga001_main.jpg", link:"read/manga001/index.html"}
+];
+var latestContainer = document.getElementById("latest");
+latestUpdates.forEach(function(item){
+  var card = document.createElement("div");
+  card.className="card";
+  card.innerHTML='<a href="'+item.link+'"><img src="'+item.cover+'" alt="'+item.title+'"><p>'+item.title+'</p></a>';
+  latestContainer.appendChild(card);
+});
+</script>
+</body>
+</html>

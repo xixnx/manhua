@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>成人漫画"</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<header>成人漫画</header>
+<div class="container">
+<h2>Chapters</h2>
+<div class="grid" id="chapters"></div>
+</div>
+<footer>Scroll to read · Illustrated content</footer>
+
+<script>
+var chapters=[
+  {title:"Chapter 01", cover:"../../images/covers/manga001_ch01.jpg", link:"chapter01/chapter01.html"},
+  {title:"Chapter 02", cover:"../../images/covers/manga001_ch02.jpg", link:"chapter02/chapter02.html"}
+];
+var container=document.getElementById("chapters");
+chapters.forEach(function(chap){
+  var card=document.createElement("div");
+  card.className="card";
+  card.innerHTML='<a href="'+chap.link+'"><img src="'+chap.cover+'" alt="'+chap.title+'"><p>'+chap.title+'</p></a>';
+  container.appendChild(card);
+});
+</script>
+</body>
+</html>

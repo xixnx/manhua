@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Adult Manga</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header>动漫里番精选</header>
+<div class="container">
+<div class="grid" id="collection"></div>
+</div>
+<footer>© Fantasy Manga Collection</footer>
+
+<script>
+var mangas=[
+  {title:"成人动漫", cover:"../images/covers/manga001_main.jpg", link:"../read/manga001/index.html"}
+];
+var container=document.getElementById("collection");
+mangas.forEach(function(m){
+  var card=document.createElement("div");
+  card.className="card";
+  card.innerHTML='<a href="'+m.link+'"><img src="'+m.cover+'" alt="'+m.title+'"><p>'+m.title+'</p></a>';
+  container.appendChild(card);
+});
+</script>
+</body>
+</html>
